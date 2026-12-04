@@ -52,6 +52,7 @@ cp .env.example .env
 - **端口被占用**：`python src/app.py --port 7861`
 - **后台运行**：`powershell -File tools/server.ps1 start|stop|status`
 - **依赖装不上**：`pip install -r requirements-lock.txt` 使用验证过的精确版本
+- **无 Key 时问答指标为何仍是 45 次真实调用**：仓库内 outputs/metrics 是作者配置 Key 时跑出的结果；无 Key 重跑会把降级结果另存为 module4.degraded.json，不覆盖原结果
 
 ## 许可证
 
