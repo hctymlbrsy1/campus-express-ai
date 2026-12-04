@@ -104,9 +104,15 @@ def models() -> None:
 
 def assets() -> None:
     print("\n== 数据与知识库 ==")
-    for rel in ("data/knowledge/faq.json", "data/processed/tickets_clean.csv", "README.md"):
+    for rel in ("data/knowledge/faq.json", "README.md"):
         p = ROOT / rel
         line(OK if p.exists() else BAD, f"{rel}: {'存在' if p.exists() else '缺失'}")
+    processed = ROOT / "data/processed/tickets_clean.csv"
+    if processed.exists():
+        line(OK, "data/processed/tickets_clean.csv: 存在")
+    else:
+        # 数据集不随包提供，首次 run_all 会生成；不算失败
+        print("[WARN] data/processed/tickets_clean.csv: 未随包提供（运行 python src/run_all.py 自动生成）")
 
 
 def main() -> None:
