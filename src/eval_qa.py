@@ -127,7 +127,9 @@ def main(argv: list[str] | None = None) -> None:
     )
     ratio = None
     if "思维链" in _bs and "零样本" in _bs:
-        ratio = round(_bs["思维链"]["avg_latency_ms"] / _bs["零样本"]["avg_latency_ms"], 2)
+        denom = _bs["零样本"]["avg_latency_ms"]
+        if denom:  # 离线降级时延迟为 0，避免除零
+            ratio = round(_bs["思维链"]["avg_latency_ms"] / denom, 2)
 
     summary = {
         "n_questions": len(TEST_SET),
