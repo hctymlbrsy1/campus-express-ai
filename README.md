@@ -54,6 +54,6 @@ cp .env.example .env
 - **依赖装不上**：`pip install -r requirements-lock.txt` 使用验证过的精确版本
 - **无 Key 时问答指标为何仍是 45 次真实调用**：仓库内 outputs/metrics 是作者配置 Key 时跑出的结果；无 Key 重跑会把降级结果另存为 module4.degraded.json，不覆盖原结果
 
-## 许可证
+## 说明
 
-[MIT License](LICENSE)。数据与知识库均为虚构内容，仅用于课程演示。
+代码仅用于课程学习与演示，未经许可请勿复用；数据与知识库均为虚构内容。
